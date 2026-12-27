@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Damilola & Odunayo — Wedding invitation</title>
-<meta name="claude:search" content="A digital wedding invitation website in burgundy, champagne gold and ivory. Guests open an envelope, see a countdown, the couple's love story, photo gallery, dress code, venue directions, order of events, cash gift details, RSVP by WhatsApp and a photo puzzle game. Similar to an e-invite or wedding microsite.">
+<meta name="claude:search" content="A digital wedding invitation website in burgundy, champagne gold and ivory. Guests open an envelope, see a countdown, the couple's love story, photo gallery, dress code, venue directions, order of events, cash gift details, an RSVP form and a photo puzzle game. Similar to an e-invite or wedding microsite.">
 <meta property="og:title" content="Damilola & Odunayo are getting married · 17.04.2027">
 <meta property="og:description" content="Saturday 17 April 2027, 10 AM · Mariam Ademarayola Event Center, Owo. #ODLovestory'27">
 <meta property="og:type" content="website">
@@ -239,6 +239,7 @@ nav a:hover{background:var(--mint)}
 .hero .frame img{aspect-ratio:2/3}
 .hero-txt{text-align:center;position:relative}
 .kick{font:500 20px "Cormorant Garamond",serif;font-style:italic;color:var(--soft);margin:0}
+.fam{margin:6px 0 4px;font:600 22px/1.4 "Cormorant Garamond",serif;color:var(--ink);letter-spacing:.02em}.fam i{display:block;font:400 26px/1.2 "Great Vibes",cursive;color:var(--gold)}
 .names{font:400 clamp(64px,13vw,112px)/.95 "Great Vibes",cursive;color:var(--em);margin:10px 0}
 .names i{display:block;font:500 30px/1.2 "Cormorant Garamond",serif;color:var(--gold);font-style:italic}
 .when{font:600 clamp(22px,4vw,28px)/1.3 "Cormorant Garamond",serif;color:var(--ink);margin:18px 0 4px}
@@ -255,7 +256,8 @@ nav a:hover{background:var(--mint)}
  <div class="hero">
   <div class="hero-txt">
    <div class="mono">D&amp;O</div>
-   <p class="kick">Together with their families</p>
+   <p class="kick">Together with the families of</p>
+   <p class="fam">Mr &amp; Mrs Adepoju<i>and</i>the Late Mr Dauda &amp; Mrs Dauda</p>
    <h1 class="names">Damilola <i>&amp;</i> Odunayo</h1>
    <p class="kick">request the pleasure of your company as they become one</p>
    <p class="when">Saturday, 17 April 2027 · 10:00 AM</p>
@@ -442,7 +444,7 @@ nav a:hover{background:var(--mint)}
 .rs form,.rs .ppl{background:rgba(255,255,255,.08);border:1px solid rgba(217,192,138,.3);border-radius:20px;padding:24px}
 .rs label{display:block;font-size:14px;margin:0 0 6px;color:#f6ecd8}
 .rs input,.rs select{width:100%;min-height:48px;font:400 16px Montserrat,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid rgba(217,192,138,.5);background:#fff;color:#3a1018;margin-bottom:16px}
-.rs .btn{background:#fff;color:#800020;width:100%}
+.rs .btn{background:#fff;color:#800020;width:100%;border:0}.rs .btn:disabled{opacity:.6}
 .ppl h3{font:600 24px "Cormorant Garamond",serif;margin:0 0 12px;color:#d9c08a}
 .ppl a{display:flex;justify-content:space-between;gap:10px;color:#fff;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(217,192,138,.25)}
 .ppl a span{color:#d9c08a}
@@ -452,19 +454,22 @@ nav a:hover{background:var(--mint)}
  <h2>Kindly RSVP</h2>
  <p class="sub">Let us know you're coming so we can plan for you</p>
  <div class="rs">
-  <form id="rf">
-   <label for="rn">Your name</label><input id="rn" required placeholder="Full name">
-   <label for="ra">Will you attend?</label><select id="ra"><option>Joyfully accepts</option><option>Regretfully declines</option></select>
-   <label for="rg">Number of guests (including you)</label><select id="rg"><option>1</option><option>2</option><option>3</option><option>4</option></select>
-   <a class="btn" id="rsend" href="#">Send RSVP on WhatsApp</a>
-   <p class="small" style="color:#f6ecd8;margin:10px 0 0;text-align:center">Opens WhatsApp to 0816 884 7049 with your reply filled in.</p>
+  <form id="rf" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+   <input type="hidden" name="form-name" value="rsvp">
+   <p hidden><label>Leave empty <input name="bot-field"></label></p>
+   <label for="rn">Your name</label><input id="rn" name="name" required autocomplete="name" placeholder="Full name">
+   <label for="rp">Phone number</label><input id="rp" name="phone" type="tel" required autocomplete="tel" placeholder="080 0000 0000">
+   <label for="ra">Will you attend?</label><select id="ra" name="attending"><option>Joyfully accepts</option><option>Regretfully declines</option></select>
+   <label for="rg">Number of guests (including you)</label><select id="rg" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+   <label for="rm">Message for the couple (optional)</label><input id="rm" name="message" placeholder="Your wishes">
+   <button class="btn" id="rsend" type="submit">Send RSVP</button>
+   <p id="rstat" class="small" role="status" style="color:#f6ecd8;margin:12px 0 0;text-align:center;min-height:20px"></p>
   </form>
   <div class="ppl">
    <h3>Or call our RSVP team</h3>
    <a href="tel:+2347017906467">Feran <span>0701 790 6467</span></a>
    <a href="tel:+2348166545417">Kingsley <span>0816 654 5417</span></a>
    <a href="tel:+2349039452963">Mary <span>0903 945 2963</span></a>
-   <a href="https://wa.me/2348168847049">WhatsApp RSVP <span>0816 884 7049</span></a>
   </div>
  </div>
 </section>
@@ -552,11 +557,20 @@ gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b
 $('#lbx').addEventListener('click',()=>lb.classList.remove('on'));
 $('#lbp').addEventListener('click',()=>show(li-1));$('#lbn').addEventListener('click',()=>show(li+1));
 document.addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)}else if(gate.classList.contains('open')&&document.activeElement&&gal.contains(document.activeElement)){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}});
-// rsvp
-const upd=()=>{const n=$('#rn').value.trim()||'(your name)';const msg=`Hello! RSVP for Damilola & Odunayo's wedding (17 April 2027).\nName: ${n}\nResponse: ${$('#ra').value}\nNumber of guests: ${$('#rg').value}\n#ODLovestory'27`;$('#rsend').href='https://wa.me/2348168847049?text='+encodeURIComponent(msg)};
-['#rn','#ra','#rg'].forEach(s=>$(s).addEventListener('input',upd));upd();
-$('#rf').addEventListener('submit',e=>e.preventDefault());
-$('#rsend').addEventListener('click',e=>{if(!$('#rn').value.trim()){e.preventDefault();$('#rn').focus();$('#rn').placeholder='Please enter your name first'}});
+// rsvp — saves to Netlify Forms and, when SHEET_URL is set, to the couple's Google Sheet
+const SHEET_URL='';
+const rf=$('#rf'),rst=$('#rstat'),rbtn=$('#rsend');
+rf.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!rf.reportValidity())return;
+ const data=new URLSearchParams(new FormData(rf));
+ rbtn.disabled=true;rst.textContent='Sending…';
+ const jobs=[fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()}).then(r=>{if(!r.ok)throw 0})];
+ if(SHEET_URL)jobs.push(fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:data}));
+ const res=await Promise.allSettled(jobs);
+ if(res.some(r=>r.status==='fulfilled')){rf.reset();rst.textContent='Thank you! Your RSVP has been received.';rbtn.textContent='RSVP sent'}
+ else{rst.textContent='Sorry, that did not go through. Please try again or call one of our RSVP team.';rbtn.disabled=false}
+});
 // copy helpers
 const copy=(btn,text,label)=>{navigator.clipboard.writeText(text).then(()=>{const o=btn.textContent;btn.textContent=label;setTimeout(()=>btn.textContent=o,1600)}).catch(()=>{})};
 $('#copyAddr').addEventListener('click',e=>copy(e.currentTarget,'Mariam Ademarayola Event Center, No. 142 Okedogbon Street, Owo, Ondo State','Address copied'));
