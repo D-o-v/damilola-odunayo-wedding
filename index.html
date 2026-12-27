@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Damilola & Odunayo — Wedding invitation</title>
-<meta name="claude:search" content="A digital wedding invitation website in burgundy, champagne gold and ivory. Guests open an envelope, see a countdown, the couple's love story, photo gallery, dress code, venue directions, order of events, cash gift details, an RSVP form and a photo puzzle game. Similar to an e-invite or wedding microsite.">
+<meta name="claude:search" content="A digital wedding invitation website in burgundy, champagne gold and ivory. Guests open an envelope, see a countdown, the couple's love story, photo gallery, dress code, venue directions, order of events, cash gift details, RSVP contacts and a photo puzzle game. Similar to an e-invite or wedding microsite.">
 <meta property="og:title" content="Damilola & Odunayo are getting married · 17.04.2027">
 <meta property="og:description" content="Saturday 17 April 2027, 10 AM · Mariam Ademarayola Event Center, Owo. #ODLovestory'27">
 <meta property="og:type" content="website">
@@ -439,7 +439,7 @@ nav a:hover{background:var(--mint)}
 <style>
 #rsvp{background:var(--emd);color:#fff}
 #rsvp h2{color:#d9c08a}#rsvp .sub{color:#f6ecd8}
-.rs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;max-width:960px;margin:0 auto}
+.rs{max-width:520px;margin:0 auto}.ppl h3.wa{margin-top:26px}
 .rs form,.rs .ppl{background:rgba(255,255,255,.08);border:1px solid rgba(217,192,138,.3);border-radius:20px;padding:24px}
 .rs label{display:block;font-size:14px;margin:0 0 6px;color:#f6ecd8}
 .rs input,.rs select{width:100%;min-height:48px;font:400 16px Montserrat,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid rgba(217,192,138,.5);background:#fff;color:#3a1018;margin-bottom:16px}
@@ -451,24 +451,15 @@ nav a:hover{background:var(--mint)}
 </style>
 <section id="rsvp">
  <h2>Kindly RSVP</h2>
- <p class="sub">Let us know you're coming so we can plan for you</p>
+ <p class="sub">Let us know you're coming so we can plan for you. Please call or send a WhatsApp message.</p>
  <div class="rs">
-  <form id="rf" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-   <input type="hidden" name="form-name" value="rsvp">
-   <p hidden><label>Leave empty <input name="bot-field"></label></p>
-   <label for="rn">Your name</label><input id="rn" name="name" required autocomplete="name" placeholder="Full name">
-   <label for="rp">Phone number</label><input id="rp" name="phone" type="tel" required autocomplete="tel" placeholder="080 0000 0000">
-   <label for="ra">Will you attend?</label><select id="ra" name="attending"><option>Joyfully accepts</option><option>Regretfully declines</option></select>
-   <label for="rg">Number of guests (including you)</label><select id="rg" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
-   <label for="rm">Message for the couple (optional)</label><input id="rm" name="message" placeholder="Your wishes">
-   <button class="btn" id="rsend" type="submit">Send RSVP</button>
-   <p id="rstat" class="small" role="status" style="color:#f6ecd8;margin:12px 0 0;text-align:center;min-height:20px"></p>
-  </form>
   <div class="ppl">
-   <h3>Or call our RSVP team</h3>
+   <h3>Call our RSVP team</h3>
    <a href="tel:+2347017906467">Feran <span>0701 790 6467</span></a>
    <a href="tel:+2348166545417">Kingsley <span>0816 654 5417</span></a>
    <a href="tel:+2349039452963">Mary <span>0903 945 2963</span></a>
+   <h3 class="wa">For WhatsApp</h3>
+   <a href="https://wa.me/2348184158011">Oluchukwu <span>0818 415 8011</span></a>
   </div>
  </div>
 </section>
@@ -556,20 +547,6 @@ gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b
 $('#lbx').addEventListener('click',()=>lb.classList.remove('on'));
 $('#lbp').addEventListener('click',()=>show(li-1));$('#lbn').addEventListener('click',()=>show(li+1));
 document.addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)}else if(gate.classList.contains('open')&&document.activeElement&&gal.contains(document.activeElement)){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}});
-// rsvp — saves to Netlify Forms and, when SHEET_URL is set, to the couple's Google Sheet
-const SHEET_URL='';
-const rf=$('#rf'),rst=$('#rstat'),rbtn=$('#rsend');
-rf.addEventListener('submit',async e=>{
- e.preventDefault();
- if(!rf.reportValidity())return;
- const data=new URLSearchParams(new FormData(rf));
- rbtn.disabled=true;rst.textContent='Sending…';
- const jobs=[fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()}).then(r=>{if(!r.ok)throw 0})];
- if(SHEET_URL)jobs.push(fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:data}));
- const res=await Promise.allSettled(jobs);
- if(res.some(r=>r.status==='fulfilled')){rf.reset();rst.textContent='Thank you! Your RSVP has been received.';rbtn.textContent='RSVP sent'}
- else{rst.textContent='Sorry, that did not go through. Please try again or call one of our RSVP team.';rbtn.disabled=false}
-});
 // copy helpers
 const copy=(btn,text,label)=>{navigator.clipboard.writeText(text).then(()=>{const o=btn.textContent;btn.textContent=label;setTimeout(()=>btn.textContent=o,1600)}).catch(()=>{})};
 $('#copyAddr').addEventListener('click',e=>copy(e.currentTarget,'Mariam Ademarayola Event Center, No. 142 Okedogbon Street, Owo, Ondo State','Address copied'));
