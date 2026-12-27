@@ -229,9 +229,16 @@ nav .scroll{display:flex;gap:4px;max-width:1080px;margin:0 auto;padding:6px 10px
 nav a{flex:none;padding:10px 12px;font:500 13px Montserrat,sans-serif;color:var(--em);text-decoration:none;border-radius:999px}
 nav a:hover{background:var(--mint)}
 </style>
-<nav aria-label="Sections"><div class="scroll">
+<header class="topbar"><div class="tb-in">
+ <a class="tb-mono" href="#home" aria-label="Back to top">D<i>&amp;</i>O</a>
+ <nav aria-label="Sections"><div class="scroll">
  <a href="#home">Home</a><a href="#story">Our story</a><a href="#details">Details</a><a href="#dress">Dress code</a><a href="#gallery">Gallery</a><a href="#gifts">Gifts</a><a href="#rsvp">RSVP</a><a href="#puzzle">Puzzle</a>
 </div></nav>
+ <div id="mode" role="group" aria-label="Colour mode">
+ <button type="button" data-m="light" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+ <button type="button" data-m="dark" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+</div>
+</div></header>
 
 <!-- HERO -->
 <style>
@@ -497,18 +504,24 @@ footer .tag{background:rgba(255,255,255,.12);border-color:rgba(217,192,138,.4);c
 <style>
 #totop{position:fixed;right:16px;bottom:18px;z-index:40;width:48px;height:48px;border-radius:50%;border:1.5px solid #d9c08a;background:#800020;color:#f6ecd8;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(60,0,15,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 #totop.on{opacity:1;transform:none;pointer-events:auto}
-#mode{position:fixed;left:16px;bottom:18px;z-index:40;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;border:1.5px solid #d9c08a;background:var(--card);box-shadow:0 8px 20px -8px rgba(60,0,15,.5)}
-#mode button{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--em);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
-#mode button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#mode button[aria-pressed=true]{background:#800020;color:#f6ecd8}
-:root[data-theme=dark] #mode button[aria-pressed=true],:root:not([data-theme=light]) #mode button[aria-pressed=true]{background:light-dark(#800020,#d9c08a);color:light-dark(#f6ecd8,#2a0810)}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent)}
+.tb-in{display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;padding:8px 14px;height:60px}
+.tb-mono{flex:none;font:400 27px/1 "Great Vibes",cursive;color:var(--em);text-decoration:none;padding:4px 2px 0;white-space:nowrap}
+.tb-mono i{font-style:normal;color:var(--gold);margin:0 1px}
+.topbar nav{position:static;flex:1;min-width:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+.topbar nav .scroll{max-width:none;margin:0;padding:0 14px;gap:2px;justify-content:safe center}
+.topbar nav a{padding:8px 11px;font:500 12.5px Montserrat,sans-serif;letter-spacing:.02em}
+#mode{flex:none;position:relative;display:flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--gold) 16%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+#mode::before{content:"";position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:var(--em);box-shadow:0 2px 6px -2px rgba(60,0,15,.5);transition:transform .35s cubic-bezier(.4,1.3,.5,1)}
+#mode[data-on=dark]::before{transform:translateX(30px)}
+#mode button{position:relative;z-index:1;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer;padding:0;transition:color .3s}
+#mode button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#mode button[aria-pressed=true]{color:var(--bg)}
+@media (max-width:520px){.tb-in{padding:8px 10px;gap:6px;height:56px}.tb-mono{font-size:24px}.topbar nav .scroll{justify-content:flex-start}}
+
 
 #totop svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
 </style>
-<div id="mode" role="group" aria-label="Colour mode">
- <button type="button" data-m="light" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
- <button type="button" data-m="dark" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-</div>
 <button id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer>
  <div class="mono">D&amp;O</div>
@@ -583,7 +596,7 @@ document.querySelectorAll('.fade').forEach(el=>io.observe(el));
 <script>
 (()=>{const r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),tc=document.querySelector('meta[name=theme-color]'),bs=[...document.querySelectorAll('#mode button')];
 const cur=()=>r.dataset.theme||(mq.matches?'dark':'light');
-const paint=()=>{const m=cur();bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(tc)tc.content=m==='dark'?'#22070d':'#800020'};
+const paint=()=>{const m=cur();bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));document.getElementById('mode').dataset.on=m;if(tc)tc.content=m==='dark'?'#22070d':'#800020'};
 bs.forEach(b=>b.addEventListener('click',()=>{r.dataset.theme=b.dataset.m;try{localStorage.setItem('od-theme',b.dataset.m)}catch(e){}paint()}));
 mq.addEventListener&&mq.addEventListener('change',paint);paint()})();
 </script>
