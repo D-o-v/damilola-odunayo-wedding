@@ -431,8 +431,8 @@ nav a:hover{background:var(--mint)}
  <p class="sub">Your presence is our greatest gift. If you would like to bless us, you can send a cash gift to the account below.</p>
  <div class="acct">
   <p class="al">Bank</p><p class="av">United Bank for Africa (UBA)</p>
-  <p class="al">Account name</p><p class="av">Dauda Victor Odunayo</p>
-  <p class="al">Account number</p><p class="av num">2178 626 453</p>
+  <p class="al">Account name</p><p class="av">Adepoju Damilola Caroline</p>
+  <p class="al">Account number</p><p class="av num">2116 097 462</p>
   <button class="btn" id="copyAcct" type="button">Copy account number</button>
   <p class="anote">We will only ever share this one account.</p>
  </div>
@@ -563,7 +563,7 @@ document.addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key
 // copy helpers
 const copy=(btn,text,label)=>{navigator.clipboard.writeText(text).then(()=>{const o=btn.textContent;btn.textContent=label;setTimeout(()=>btn.textContent=o,1600)}).catch(()=>{})};
 $('#copyAddr').addEventListener('click',e=>copy(e.currentTarget,'Mariam Ademarayola Event Center, No. 142 Okedogbon Street, Owo, Ondo State','Address copied'));
-$('#copyAcct').addEventListener('click',e=>copy(e.currentTarget,'2178626453','Account number copied'));
+$('#copyAcct').addEventListener('click',e=>copy(e.currentTarget,'2116097462','Account number copied'));
 $('#copyTag').addEventListener('click',e=>copy(e.currentTarget,"#ODLovestory'27",'Hashtag copied'));
 // puzzle
 const pz=$('#pz');let st=[0,1,2,3,4,5,6,7,8],moves=0,done=true;
